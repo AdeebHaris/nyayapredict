@@ -1,0 +1,6 @@
+-r requirements.txt
+numpy
+torch
+transformers
+sentence-transformers
+faiss-cpu

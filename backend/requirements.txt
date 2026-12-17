@@ -2,9 +2,4 @@ fastapi
 uvicorn
 pydantic
 python-dotenv
-numpy
-torch
-transformers
-sentence-transformers
-faiss-cpu
 groq

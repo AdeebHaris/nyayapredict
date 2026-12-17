@@ -1,16 +1,15 @@
 import os
 import json
-import torch
 import logging
 from pathlib import Path
 from typing import Dict, Any
-from transformers import AutoTokenizer, AutoModelForSequenceClassification
 
 logger = logging.getLogger(__name__)
 
 class OutcomeModelService:
     def __init__(self):
-        self.device = "cuda" if torch.cuda.is_available() else "cpu"
+        self.device = "cpu"
+        self._torch = None
         self.model = None
         self.tokenizer = None
         self.loaded = False
@@ -41,6 +40,11 @@ class OutcomeModelService:
 
         if model_path.exists():
             try:
+                import torch
+                from transformers import AutoTokenizer, AutoModelForSequenceClassification
+
+                self._torch = torch
+                self.device = "cuda" if torch.cuda.is_available() else "cpu"
                 self.tokenizer = AutoTokenizer.from_pretrained(str(model_path))
                 self.model = AutoModelForSequenceClassification.from_pretrained(str(model_path))
                 self.model.to(self.device)
@@ -58,7 +62,7 @@ class OutcomeModelService:
 
         win_prob = 50.0
 
-        if self.model and self.tokenizer:
+        if self.model and self.tokenizer and self._torch:
             try:
                 inputs = self.tokenizer(
                     petition_text,
@@ -68,10 +72,10 @@ class OutcomeModelService:
                     return_tensors="pt"
                 ).to(self.device)
 
-                with torch.no_grad():
+                with self._torch.no_grad():
                     outputs = self.model(**inputs)
                     logits = outputs.logits
-                    probs = torch.softmax(logits, dim=1).cpu().numpy()[0]
+                    probs = self._torch.softmax(logits, dim=1).cpu().numpy()[0]
                     win_prob = round(float(probs[1]) * 100, 1) if len(probs) > 1 else round(float(probs[0]) * 100, 1)
             except Exception as e:
                 logger.error(f"InLegalBERT inference error: {e}")
@@ -81,23 +85,28 @@ class OutcomeModelService:
             has_cheque = "138" in petition_text or "cheque" in petition_text.lower()
             win_prob = 68.0 if has_cheque else round(min(88, max(35, 55 + (text_len % 30))), 1)
 
-        is_allowed = win_prob >= 50.0
-        status = "Appeal Likely Allowed" if is_allowed else "High Dismissal Risk"
-
         strengths = []
         vulnerabilities = []
 
         if self.groq_client and petition_text and len(petition_text.strip()) > 10:
             try:
+                include_prob = self.model is None
+                prob_field = '  "win_probability": 65,\n' if include_prob else ""
+                prob_rule = (
+                    "- 'win_probability': integer from 10 to 95 estimating the petitioner's likelihood of success under Indian law.\n"
+                    if include_prob else ""
+                )
                 system_prompt = (
                     "You are a senior Indian appellate advocate.\n"
                     "Extract concise, single-sentence legal merits and legal vulnerabilities for the given petition under Indian law.\n"
                     "Respond ONLY with a valid JSON object matching this schema:\n"
                     "{\n"
+                    f"{prob_field}"
                     '  "strengths": ["concise merit 1", "concise merit 2", "concise merit 3"],\n'
                     '  "vulnerabilities": ["concise risk 1", "concise risk 2"]\n'
                     "}\n"
                     "Rules:\n"
+                    f"{prob_rule}"
                     "- 'strengths': 2 to 3 concise, single-sentence merits citing applicable Indian statutory provisions, contract rights, or procedural standing.\n"
                     "- 'vulnerabilities': 2 to 3 concise, single-sentence risks/counter-arguments (e.g. wrong jurisdiction/hierarchy, missing statutory notice, limitation, lack of documentary evidence).\n"
                     "- Do NOT output markdown ticks or conversational text outside the JSON."
@@ -120,12 +129,17 @@ class OutcomeModelService:
                 content = response.choices[0].message.content
                 if content:
                     data = json.loads(content)
+                    if include_prob and isinstance(data.get("win_probability"), (int, float)):
+                        win_prob = max(5.0, min(95.0, float(data["win_probability"])))
                     if isinstance(data.get("strengths"), list) and len(data["strengths"]) > 0:
                         strengths = [str(s).strip() for s in data["strengths"]]
                     if isinstance(data.get("vulnerabilities"), list) and len(data["vulnerabilities"]) > 0:
                         vulnerabilities = [str(v).strip() for v in data["vulnerabilities"]]
             except Exception as e:
                 logger.error(f"Groq merits/risks extraction error: {e}")
+
+        is_allowed = win_prob >= 50.0
+        status = "Appeal Likely Allowed" if is_allowed else "High Dismissal Risk"
 
         if not strengths:
             lower_text = petition_text.lower()

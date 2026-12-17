@@ -3,7 +3,6 @@ import pickle
 import logging
 from pathlib import Path
 from typing import List, Optional, Dict, Any, AsyncGenerator
-import numpy as np 
 
 logger = logging.getLogger(__name__)
 
@@ -25,6 +24,66 @@ _FALLBACK_PRECEDENTS = [
         "decision_year": 2021,
         "statutes": "Sec 138 & 139 NI Act",
         "bench_type": "Division Bench",
+        "similarity_score": 0.0,
+    },
+    {
+        "case_id": "2021 INSC 198 — Indus Biotech Pvt Ltd v. Kotak India Venture",
+        "court": "Supreme Court of India",
+        "category": "Corporate & Insolvency",
+        "snippet": "NCLT must determine existence of default under Section 7 IBC before referring parties to arbitration under Section 8.",
+        "full_ratio": "Where a Section 7 IBC petition is pending and an application under Section 8 of the Arbitration and Conciliation Act is filed, the Adjudicating Authority has a duty to first examine whether a default has occurred and the debt is due and payable before deciding arbitrability.",
+        "outcome_label": 1,
+        "outcome_desc": "Appeal Allowed",
+        "duration_years": 2.1,
+        "filing_year": 2019,
+        "decision_year": 2021,
+        "statutes": "Sec 7 IBC, Sec 8 Arbitration Act",
+        "bench_type": "Full Bench",
+        "similarity_score": 0.0,
+    },
+    {
+        "case_id": "2020 INSC 513 — Vineeta Sharma v. Rakesh Sharma",
+        "court": "Supreme Court of India",
+        "category": "Property & Real Estate",
+        "snippet": "Daughters have equal coparcenary rights by birth in Hindu Undivided Family property regardless of father's date of death.",
+        "full_ratio": "The substituted Section 6 of the Hindu Succession Act, 1956 confers status of coparcener on the daughter born before or after amendment in the same manner as a son, and it is not necessary that the father coparcener should be living as on 9.9.2005.",
+        "outcome_label": 1,
+        "outcome_desc": "Appeal Allowed",
+        "duration_years": 5.4,
+        "filing_year": 2015,
+        "decision_year": 2020,
+        "statutes": "Sec 6 Hindu Succession Act",
+        "bench_type": "Full Bench",
+        "similarity_score": 0.0,
+    },
+    {
+        "case_id": "2022 INSC 712 — Satender Kumar Antil v. CBI",
+        "court": "Supreme Court of India",
+        "category": "Criminal & Constitutional",
+        "snippet": "Guidelines on bail and compliance with Section 41 & 41A CrPC to prevent unnecessary arrests in non-heinous offences.",
+        "full_ratio": "Investigating agencies and courts must strictly comply with Sections 41 and 41A CrPC. Bail is the rule and jail is the exception; non-compliance entitles the accused to bail without insisting on custody.",
+        "outcome_label": 1,
+        "outcome_desc": "Directions Issued",
+        "duration_years": 1.8,
+        "filing_year": 2021,
+        "decision_year": 2022,
+        "statutes": "Sec 41, 41A, 437 CrPC",
+        "bench_type": "Division Bench",
+        "similarity_score": 0.0,
+    },
+    {
+        "case_id": "2023 DELHC 4192 — Delhi High Court Civil Appellate Precedent",
+        "court": "Delhi High Court",
+        "category": "Civil & Appellate",
+        "snippet": "Specific performance of agreement to sell requires continuous readiness and willingness under Section 16(c) Specific Relief Act.",
+        "full_ratio": "Under Section 16(c) of the Specific Relief Act, the plaintiff must plead and prove continuous readiness and willingness to perform essential terms of the contract from the date of execution until the decree.",
+        "outcome_label": 0,
+        "outcome_desc": "Appeal Dismissed",
+        "duration_years": 3.6,
+        "filing_year": 2019,
+        "decision_year": 2023,
+        "statutes": "Sec 16(c) Specific Relief Act",
+        "bench_type": "Single Judge",
         "similarity_score": 0.0,
     },
 ]
@@ -93,6 +152,7 @@ class PrecedentService:
             return results[:k]
 
         if query and query.strip():
+            import numpy as np
             formatted_query = f"search_query: {query.strip()}"
             query_vec = self._model.encode(
                 [formatted_query],
