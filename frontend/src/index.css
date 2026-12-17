@@ -1,0 +1,120 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --bg-app: #080a0f;
+    --bg-panel: #111520;
+    --bg-subtle: #0a0d14;
+    --bg-input: #0a0d14;
+    --bg-hover: #181e2e;
+    
+    --border: #1f2738;
+    --border-muted: #161c28;
+    --border-focus: #38bdf8;
+
+    --text-main: #cbd5e1;
+    --text-heading: #e2e8f0;
+    --text-muted: #8896ab;
+    --text-dim: #556275;
+
+    --btn-primary-bg: #38bdf8;
+    --btn-primary-hover: #0ea5e9;
+    --btn-primary-text: #080a0f;
+  }
+
+  html {
+    scrollbar-gutter: stable;
+    overflow-y: scroll;
+  }
+
+  body {
+    background-color: #080a0f;
+    color: #cbd5e1;
+    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    line-height: 1.5;
+    font-size: 13.5px;
+  }
+}
+
+@layer components {
+  /* Panel Containers */
+  .panel {
+    @apply bg-app-panel border border-border rounded-md shadow-sm;
+  }
+
+  .panel-header {
+    @apply px-4 py-3 border-b border-border flex items-center justify-between;
+  }
+
+  .panel-title {
+    @apply text-[13px] font-semibold text-text-heading;
+  }
+
+  .panel-body {
+    @apply p-4;
+  }
+
+  /* Form Controls */
+  .field-group {
+    @apply mb-3.5 last:mb-0;
+  }
+
+  .field-label {
+    @apply block text-xs font-semibold text-text-muted mb-1.5;
+  }
+
+  .field-input,
+  .field-select,
+  .field-textarea {
+    @apply w-full bg-app-input border border-border text-text-main rounded-[5px] px-3 py-2 text-[13px] font-sans outline-none transition-colors duration-150 focus:border-brand-blue;
+  }
+
+  .field-textarea {
+    @apply resize-y leading-relaxed;
+  }
+
+  /* Unified Primary Action Button */
+  .btn-submit {
+    @apply w-full py-2.5 px-3.5 bg-brand-blue text-[#080a0f] text-[13px] font-semibold rounded-[5px] border-none cursor-pointer flex items-center justify-center gap-2 font-sans transition-colors duration-150 hover:bg-brand-blue-hover disabled:opacity-50 disabled:cursor-not-allowed;
+  }
+
+  /* Data Table */
+  .data-table {
+    @apply w-full border-collapse text-[12.5px];
+  }
+
+  .data-table th {
+    @apply text-left px-3 py-2 text-[11px] font-semibold text-text-dim uppercase tracking-wider border-b border-border bg-app-subtle;
+  }
+
+  .data-table td {
+    @apply px-3 py-2.5 border-b border-border-muted text-text-main;
+  }
+
+  .data-table tr:last-child td {
+    @apply border-b-0;
+  }
+
+  .mono {
+    @apply font-mono;
+  }
+
+  /* Status dots */
+  .status-dot {
+    @apply w-1.5 h-1.5 rounded-full inline-block mr-1.5 flex-shrink-0;
+  }
+
+  .dot-positive {
+    @apply bg-emerald-400;
+  }
+
+  .dot-negative {
+    @apply bg-rose-400;
+  }
+}

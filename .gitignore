@@ -1,0 +1,37 @@
+# Python & Virtual Environments
+__pycache__/
+*.py[cod]
+*$py.class
+*.env
+.env*
+venv/
+env/
+.venv/
+
+# Large Model Weights, Datasets & Indices (>100MB)
+*.faiss
+*.pkl
+*.bin
+*.pt
+*.pth
+*.onnx
+*.safetensors
+backend/data/raw/
+backend/data/processed/
+data/raw/
+data/processed/
+saved_models/
+backend/ml/saved_models/
+
+# Frontend / Node
+node_modules/
+dist/
+dist-ssr/
+.vite/
+*.local
+.DS_Store
+
+# IDE & OS files
+.idea/
+.vscode/
+Thumbs.db

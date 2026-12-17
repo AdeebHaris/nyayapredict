@@ -1,0 +1,15 @@
+<svg width="64" height="64" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <!-- Central Pillar & Scale Balance Beam -->
+  <path d="M12 3V21" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+  <path d="M4 7H20" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+  
+  <!-- Left Scale Pan -->
+  <path d="M4 7L2 13H6L4 7Z" stroke="#93C5FD" stroke-width="1.5" stroke-linejoin="round" />
+  
+  <!-- Right Scale Pan -->
+  <path d="M20 7L18 13H22L20 7Z" stroke="#93C5FD" stroke-width="1.5" stroke-linejoin="round" />
+  
+  <!-- Central Fulcrum Crown -->
+  <circle cx="12" cy="4" r="1.5" fill="#38BDF8" />
+  <path d="M8 21H16" stroke="#38BDF8" stroke-width="2" stroke-linecap="round" />
+</svg>
