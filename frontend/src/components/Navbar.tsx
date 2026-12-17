@@ -27,9 +27,9 @@ export default function Navbar(): React.JSX.Element {
   const location = useLocation();
 
   const navLinks = [
+    { path: '/precedents', label: 'Precedent Database' },
     { path: '/duration', label: 'Duration & Settlement' },
     { path: '/outcome', label: 'Outcome Prediction' },
-    { path: '/precedents', label: 'Precedent Database' },
   ];
 
   return (

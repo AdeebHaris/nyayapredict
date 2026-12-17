@@ -13,11 +13,11 @@ export default function App(): React.JSX.Element {
 
         <main className="flex-1 max-w-[1400px] w-full mx-auto px-3.5 sm:px-6 md:px-8 py-4 sm:py-6 md:py-7">
           <Routes>
-            <Route path="/" element={<Navigate to="/duration" replace />} />
+            <Route path="/" element={<Navigate to="/precedents" replace />} />
             <Route path="/duration" element={<DurationPredictorPage />} />
             <Route path="/outcome" element={<OutcomeAnalyzerPage />} />
             <Route path="/precedents" element={<PrecedentExplorerPage />} />
-            <Route path="*" element={<Navigate to="/duration" replace />} />
+            <Route path="*" element={<Navigate to="/precedents" replace />} />
           </Routes>
         </main>
       </div>

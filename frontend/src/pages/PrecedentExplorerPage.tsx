@@ -117,11 +117,16 @@ export default function PrecedentExplorerPage(): React.JSX.Element {
   return (
     <div className="space-y-4">
       <div>
-        <h1 className="text-[17px] font-semibold text-text-heading">
-          Precedent Database Search
-        </h1>
+        <div className="flex items-center gap-2.5 flex-wrap">
+          <h1 className="text-[17px] font-semibold text-text-heading">
+            Precedent Database Search
+          </h1>
+          <span className="px-2 py-0.5 text-[11px] font-semibold tracking-wide uppercase rounded-full bg-brand-blue/15 text-brand-blue border border-brand-blue/30">
+            RAG-Based
+          </span>
+        </div>
         <p className="text-[12.5px] text-text-muted mt-0.5">
-          Searchable repository of 56,106 High Court and Supreme Court judgments.
+          Retrieval-Augmented Generation (RAG) search over 56,106 High Court and Supreme Court judgments.
         </p>
       </div>
 
